@@ -9,6 +9,18 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
+app.use((req, res, next) => {
+  console.log(`--> ${req.method} ${req.originalUrl}`);
+
+  res.on('finish', () => {
+    console.log(
+      `<-- ${req.method} ${req.originalUrl} ${res.statusCode}`
+    );
+  });
+
+  next();
+});
+
 app.use("/api/auth", authRouter);
 app.use("/api/admin", adminRouter);
 

@@ -73,6 +73,7 @@ router.post("/logout", authenticate, (req, res) => {
     }
     const token = authHeader.split(' ')[1];
     blacklistToken(token);
+    return res.status(200).json({ message: "User logged out" });
 });
 
 export default router;
