@@ -24,7 +24,7 @@ export function findById(id) {
 }
 
 export function getWatchlist(userId) {
-  if (!findById(userId)) {
+  if (!findById(userId)) {    
     return null;
   }
 
